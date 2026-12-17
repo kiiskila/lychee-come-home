@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Lychee Come Home</title>
+  <script>
+    // Localize the loading sign and controls before the renderer bundle
+    // arrives: Polish or English, from ?lang=, an earlier choice (L key) or
+    // the browser. The storage key matches storageKeys in src/ui.ts.
+    {
+      const chosen = () => {
+        const asked = new URLSearchParams(location.search).get('lang')
+        if (asked === 'pl' || asked === 'en') return asked
+        try { const kept = localStorage.getItem('swietokrzyska.language'); if (kept === 'pl' || kept === 'en') return kept } catch {}
+        return ''
+      }
+      const setLanguage = () => {
+        document.documentElement.lang = chosen() || (/^pl\b/i.test(navigator.language) ? 'pl' : 'en')
+      }
+      setLanguage()
+      window.addEventListener('languagechange', setLanguage)
+      // The station the page starts at (?station=, as in src/stations.ts) in
+      // the tab title (as in src/ui.ts) and on the loading sign.
+      const asked = new URLSearchParams(location.search).get('station')
+      const station = asked === 'wilanowska' ? 'Wilanowska' : asked === 'mlociny' ? 'Młociny' : 'Świętokrzyska'
+      document.title = 'Lychee Come Home'
+      window.stationName = station
+    }
+  </script>
+  <link rel="icon" href="data:,">
+  <style>*{box-sizing:border-box}html,body,canvas{color:#f6f3ed;overscroll-behavior:none;background:#111515;width:100%;height:100%;margin:0;display:block;overflow:hidden}body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;font-family:Segoe UI,Helvetica Neue,Arial,Noto Sans,DejaVu Sans,sans-serif}canvas{cursor:grab;touch-action:none;outline:none}canvas:active{cursor:grabbing}#loading{pointer-events:none;background:#141717;place-items:center;transition:opacity .65s;display:grid;position:fixed;inset:0}.sign{text-align:center;grid-template-columns:1fr auto 1fr;align-items:center;gap:13px;width:min(340px,100vw - 32px);display:grid}.badge{color:#fff;letter-spacing:.02em;background:#0f4f9e;border-radius:6px;justify-self:end;place-items:center;width:40px;height:40px;font:700 18px/1 Arial,sans-serif;display:grid}.sign .game{letter-spacing:.03em;color:#f1d9b8;grid-column:1/-1;margin-bottom:10px;font:700 34px/1.1 Georgia,Times New Roman,serif}.sign strong{letter-spacing:.02em;white-space:nowrap;font-size:29px;font-weight:600}html:lang(pl) [lang=en],html:lang(en) [lang=pl]{display:none}.sign small{letter-spacing:.12em;text-align:left;color:#d0d1cf;font:600 12px Arial}.line{background:#424443;grid-column:1/-1;height:3px;overflow:hidden}.line:after{content:"";transform-origin:0;height:100%;transform:scaleX(var(--progress,0));background:#2f7bd6;transition:transform .24s ease-out;display:block}#loading .attrib{text-align:center;color:#7d817d;font:11px Arial,sans-serif;position:absolute;bottom:14px;left:0;right:0}#status{letter-spacing:.18em;color:#c8cbc8;grid-column:1/-1;font:500 12px Arial,sans-serif}#rotateHint{color:#ffce91;letter-spacing:.04em;background:#ffffff10;border:1px solid #ffce9155;border-radius:6px;grid-column:1/-1;justify-content:center;align-items:center;gap:8px;margin-top:8px;padding:7px 12px;font-size:12px;display:none}#rotateHint svg{stroke:currentColor;fill:none;stroke-width:1.8px;stroke-linecap:round;stroke-linejoin:round;flex:none;width:18px;height:18px}@media (orientation:portrait){.mobile #loading:not(.failed) #rotateHint{display:flex}}@media (pointer:coarse) and (orientation:portrait){#loading:not(.failed) #rotateHint{display:flex}}#loading.failed .line:after{display:none}#loading.failed #status{letter-spacing:.02em;overflow-wrap:anywhere;max-width:360px;font-size:14px;line-height:1.55}#guide,#boardHint,#terminusHint,#busHint,#busCaption{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);letter-spacing:.06em;pointer-events:none;opacity:0;visibility:hidden;white-space:nowrap;background:#111412ac;border:1px solid #ffffff30;border-radius:7px;font-size:12px;transition:opacity .3s,visibility 0s .3s;position:fixed;box-shadow:0 2px 20px #0002}#guide,#boardHint,#terminusHint,#busHint{bottom:max(28px,calc(12px + env(safe-area-inset-bottom)));left:50%;transform:translate(-50%)}#boardHint,#terminusHint,#busHint{color:#fff9eb;letter-spacing:.04em;background:#101713e0;padding:11px 18px;font-size:15px;font-weight:600}#busCaption{top:max(18px,calc(10px + env(safe-area-inset-top)));color:#ffb22a;letter-spacing:.05em;background:#0b0b0ae6;padding:9px 18px;font-size:17px;font-weight:600;left:50%;transform:translate(-50%)}#wasted{pointer-events:none;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s;position:fixed;inset:0}#wasted.grey{opacity:1;visibility:visible;transition-delay:0s}#wasted:before{content:"";background:radial-gradient(#0000 42%,#000b 100%);position:absolute;inset:0}#wasted .band{text-align:center;opacity:0;background:linear-gradient(90deg,#0000,#000000c0 16% 84%,#0000);padding:2.4vh 0 2.8vh;transition:opacity .35s;position:absolute;top:50%;left:0;right:0;transform:translateY(-50%)}#wasted.word .band{opacity:1}#wasted strong{letter-spacing:.05em;color:#c4161c;text-shadow:0 0 2px #000,0 5px #3b0507,0 0 28px #000d;opacity:0;font:400 clamp(60px,11vw,156px)/1 Impact,Haettenschweiler,Arial Narrow Bold,Arial Black,sans-serif;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .25s;display:block;transform:scale(1.4)}#wasted.word strong{opacity:1;transform:scale(1)}#wasted .by{color:#ece6dc;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px #000;margin-top:1.3vh;font-size:clamp(15px,1.6vw,22px);font-weight:600;display:none}#wasted[data-kind=car] .car,#wasted[data-kind=bus] .bus,#wasted[data-kind=boar] .boar,#wasted[data-kind=knife] .knife,#wasted[data-kind=plane] .plane{display:block}#wasted .black{opacity:0;background:#000;transition:opacity .8s;position:absolute;inset:0}#wasted.dark .black{opacity:1;transition-duration:.7s}.down #boardHint,.down #terminusHint,.down #busHint,.down #busCaption{opacity:0!important;visibility:hidden!important}.ready:not(.help) #boardHint.show,.ready:not(.help) #terminusHint.show,.ready:not(.help) #busHint.show,.ready #busCaption.show{visibility:visible;opacity:1;transition-delay:0s}#goal{top:max(16px,calc(10px + env(safe-area-inset-top)));color:#fbf2e2;pointer-events:none;opacity:0;visibility:hidden;background:#141210d0;border:1px solid #f1d9b84a;border-left:3px solid #f1b85a;border-radius:7px;max-width:min(380px,100vw - 32px);padding:9px 13px 10px;font:500 14px/1.4 system-ui,sans-serif;transition:opacity .4s,visibility 0s .4s;position:fixed;left:16px}#goal small{letter-spacing:.16em;text-transform:uppercase;color:#f1b85a;margin-bottom:3px;font:700 10px/1.2 system-ui,sans-serif;display:block}.ready #goal.show{opacity:1;visibility:visible;transition-delay:0s}#goal.fresh{animation:1.4s ease-out goalIn}@keyframes goalIn{0%{transform:translateY(-6px);box-shadow:0 0 #f1b85a00}30%{transform:none;box-shadow:0 0 28px #f1b85a88}to{box-shadow:0 0 #f1b85a00}}#storyHint{left:50%;bottom:max(84px,calc(68px + env(safe-area-inset-bottom)));color:#fff6e6;letter-spacing:.02em;text-align:center;pointer-events:none;opacity:0;visibility:hidden;background:#16110ce6;border:1px solid #f1d9b855;border-radius:7px;max-width:min(640px,100vw - 32px);padding:11px 18px;font:600 15px/1.35 system-ui,sans-serif;transition:opacity .3s,visibility 0s .3s;position:fixed;transform:translate(-50%)}.ready #storyHint.show{opacity:1;visibility:visible;transition-delay:0s}#storyHint span:empty{display:none}.down #goal,.down #storyHint{opacity:0!important;visibility:hidden!important}.mobile #boardHint,.mobile #terminusHint,.mobile #busHint{top:max(16px,calc(8px + env(safe-area-inset-top)));white-space:normal;text-align:center;max-width:calc(100% - 32px);font-size:14px;bottom:auto}.mobile #busCaption{top:auto;bottom:calc(max(24px,calc(16px + env(safe-area-inset-bottom))) + 106px);white-space:normal;text-align:center;max-width:calc(100% - 32px);font-size:14px}#guide{flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 21px;width:max-content;max-width:calc(100% - 32px);padding:10px 17px;display:flex}#loading.failed~#guide,.ready .preview,body:not(.ready) .play{display:none}kbd{letter-spacing:.09em;border-radius:3px;margin-right:6px;padding:3px 5px;font:500 11px Arial;box-shadow:inset 0 0 0 1px #ffffff80}#guide>span:first-of-type{align-items:center;gap:9px;font-weight:600;display:flex}i{border:1.4px solid #fff;border-radius:9px;width:13px;height:19px;display:inline-block;position:relative}i:after{content:"";background:#fff;border-radius:2px;width:2px;height:5px;position:absolute;top:2px;left:4px}.ready #loading{opacity:0}.help #guide{visibility:visible;opacity:1;transition-delay:0s}button{color:#ffce91;font:inherit;letter-spacing:inherit;cursor:pointer;background:0 0;border:none;align-items:center;padding:3px 0;display:inline-flex}button:hover,button:focus-visible{color:#fff}button:focus-visible{outline-offset:2px;border-radius:3px;outline:2px solid #fff}button kbd{box-shadow:inset 0 0 0 1px}@media (width<=1320px){#guide{flex-wrap:wrap;justify-content:center;gap:12px 16px;width:max-content;max-width:calc(100% - 32px)}}#perf{top:max(28px,calc(12px + env(safe-area-inset-top)));left:max(28px,calc(12px + env(safe-area-inset-left)));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-variant-numeric:tabular-nums;color:#e9ebe6;pointer-events:none;opacity:0;visibility:hidden;background:#101713d6;border:1px solid #ffffff30;border-radius:7px;min-width:196px;padding:9px 12px 10px;font:500 11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:opacity .25s,visibility 0s .25s;position:fixed;box-shadow:0 2px 20px #0003}.ready.perf #perf{opacity:1;visibility:visible}.perf-head{justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px;display:flex}#perfFps{color:#ffce91;letter-spacing:.02em;font-size:15px;font-weight:700}#perfMode{color:#b8c2bb;letter-spacing:.04em;font-size:10px}#perfGraph{background:#05090785;border-radius:3px;width:100%;height:26px;margin:2px 0 6px;display:block}.perf-grid{grid-template-columns:auto 1fr;gap:1px 10px;margin:0;font-size:11px;display:grid}.perf-grid dt{color:#9ca8a0}.perf-grid dd{text-align:right;color:#f6f3ed;margin:0}.perf-grid dd[hidden],.perf-grid dt[hidden]{display:none}#touchUI{pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;position:fixed;inset:0}.ready.mobile #touchUI{opacity:1;visibility:visible}.mobile #guide{display:none}#stick{left:max(20px,calc(14px + env(safe-area-inset-left)));bottom:max(24px,calc(16px + env(safe-area-inset-bottom)));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:auto;touch-action:none;background:#101713a8;border:1px solid #ffffff38;border-radius:50%;place-items:center;width:108px;height:108px;display:grid;position:fixed;box-shadow:0 4px 20px #0004}#stick:before,#stick:after{content:"";pointer-events:none;background:#ffffff1e;border-radius:1px;position:absolute}#stick:before{width:54%;height:1px}#stick:after{width:1px;height:54%}#stickKnob{pointer-events:none;background:#f6f3ed30;border:1.5px solid #ffffff70;border-radius:50%;width:44px;height:44px;transition:background .15s,border-color .15s;box-shadow:0 2px 10px #0005}#stick.active #stickKnob{background:#ffce9158;border-color:#ffce91}#touchActions{right:max(18px,calc(12px + env(safe-area-inset-right)));bottom:max(24px,calc(16px + env(safe-area-inset-bottom)));pointer-events:none;flex-direction:column;align-items:flex-end;gap:10px;display:flex;position:fixed}.touch-row{pointer-events:auto;gap:8px;display:flex}#busButtons{display:none}.seated #busButtons{display:flex}.touch-btn{color:#f6f3ed;letter-spacing:.02em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);touch-action:manipulation;background:#101713cc;border:1px solid #ffffff34;border-radius:50%;justify-content:center;width:42px;height:42px;padding:0;font-size:11px;font-weight:600;box-shadow:0 2px 14px #0004}.touch-btn[aria-pressed=true]{color:#22170e;background:#ffce91;border-color:#ffce91}.touch-btn svg{stroke:currentColor;fill:none;stroke-width:1.9px;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}@media (width<=640px),(height<=500px){#perf{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));min-width:148px;padding:7px 9px 8px;font-size:10px}#perfFps{font-size:13px}#perfMode{font-size:9px}#perfGraph{height:20px}#stick{width:96px;height:96px}#stickKnob{width:38px;height:38px}}#fade{opacity:0;pointer-events:none;z-index:60;background:#000;position:fixed;inset:0}#credits{z-index:61;color:#f3e9d8;text-align:center;opacity:0;pointer-events:none;background:#000;font-family:Georgia,Times New Roman,serif;transition:opacity 1.6s;position:fixed;inset:0;overflow:hidden}#credits.show{opacity:1}#credits .roll{padding:0 24px;position:absolute;top:100%;left:0;right:0}#credits.show .roll{animation:58s linear forwards creditsRoll}@keyframes creditsRoll{to{transform:translateY(calc(-100% - 50vh + 200px))}}#credits .title{color:#f6d7a7;font-size:46px;font-weight:700}#credits .sub{opacity:.75;margin:8px 0 110px;font-size:18px;font-style:italic}#credits .role{letter-spacing:.2em;text-transform:uppercase;color:#c9a46a;margin-top:38px;font:600 12px/1.2 system-ui,sans-serif}#credits .name{margin-top:7px;font-size:26px}#credits .name small{opacity:.6;margin-top:3px;font-size:14px;font-style:italic;display:block}html:lang(pl) #credits .name small[lang=en]{display:none}#credits .end{color:#f6d7a7;margin-top:150px;font-size:42px}#credits .small{opacity:.7;max-width:520px;margin:26px auto 0;font-size:15px;font-style:italic}#credits .skip{opacity:.5;font:13px system-ui,sans-serif;position:absolute;bottom:18px;right:22px}.scene #goal,.scene #busHint,.scene #guide{display:none}</style>
+  <script type="module" crossorigin src="./assets/index-DIr9LEtX.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-core-Y5-DT6bm.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-tsl-DmEdZDsA.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-renderer-FUP0_YzV.js">
+</head>
+<body class="help">
+  <canvas tabindex="0"></canvas>
+  <div id="loading">
+    <div class="sign">
+      <div class="game">Lychee Come Home</div>
+      <span class="badge" aria-label="M1">M1</span><strong>Świętokrzyska</strong><script>document.currentScript.previousElementSibling.textContent = window.stationName</script>
+      <div class="line" role="progressbar" aria-labelledby="status" aria-valuenow="0"></div>
+      <div id="status" role="status"><span lang="pl">WARSZAWA / WCZYTYWANIE…</span><span lang="en">WARSAW / LOADING…</span></div>
+      <div id="rotateHint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="10" rx="2"/><path d="M19 5a5 5 0 0 1 2 4m-2-4v3h3"/></svg>
+        <span lang="pl">Najlepiej oglądać w orientacji poziomej</span>
+        <span lang="en">Landscape orientation recommended</span>
+      </div>
+    </div>
+    <div class="attrib"><span lang="pl">Dane mapy: © współtwórcy OpenStreetMap (ODbL)</span><span lang="en">Map data: © OpenStreetMap contributors (ODbL)</span></div>
+  </div>
+  <div id="perf" aria-hidden="true">
+    <div class="perf-head"><span id="perfFps">-- FPS</span><span id="perfMode">WebGPU</span></div>
+    <svg id="perfGraph" viewBox="0 0 172 26" preserveAspectRatio="none" aria-hidden="true">
+      <line id="perfRef60" x1="0" y1="13" x2="172" y2="13" stroke="#ffffff2e" stroke-width="1" stroke-dasharray="2 2"/>
+      <polygon id="perfFill" fill="#85dba028" points=""/>
+      <polyline id="perfLine" fill="none" stroke="#85dba0" stroke-width="1.3" stroke-linejoin="round" points=""/>
+    </svg>
+    <dl class="perf-grid">
+      <dt>Frame</dt><dd id="perfFrame">—</dd>
+      <dt>GPU</dt><dd id="perfGpu">—</dd>
+      <dt>CPU</dt><dd id="perfCpu">—</dd>
+      <dt>Draws</dt><dd id="perfDraws">—</dd>
+      <dt id="perfHeapRow">Heap</dt><dd id="perfHeap">—</dd>
+      <dt>Res</dt><dd id="perfRes">—</dd>
+    </dl>
+  </div>
+  <div id="guide">
+    <span>
+      <i></i>
+      <span class="preview" lang="pl">Rozglądaj się myszą</span><span class="preview" lang="en">Look around</span>
+      <span class="play" lang="pl">Kliknij, aby zacząć</span><span class="play" lang="en">Click to start</span>
+    </span>
+    <span><kbd>WASD</kbd><span lang="pl">Ruch</span><span lang="en">Move</span></span>
+    <span><kbd>Shift</kbd><span lang="pl">Bieg</span><span lang="en">Run</span></span>
+    <span><kbd>C</kbd><span lang="pl">Kucnij</span><span lang="en">Crouch</span></span>
+    <span><span lang="pl">Wsiądź przez otwarte drzwi</span><span lang="en">Board through open doors</span></span>
+    <span><kbd>F</kbd><span lang="pl">Szybciej w autobusie</span><span lang="en">Bus fast-forward</span></span>
+    <span><kbd>E</kbd><span lang="pl">Wysiądź, wsiądź do auta</span><span lang="en">Get off, take a car</span></span>
+    <span><kbd lang="pl">Kółko</kbd><kbd lang="en">Wheel</kbd><span lang="pl">Przybliżenie</span><span lang="en">Zoom</span></span>
+    <span><kbd>R</kbd><span lang="pl">Od początku</span><span lang="en">Restart</span></span>
+    <span><kbd>M</kbd><span lang="pl">Mapa</span><span lang="en">Map</span></span>
+    <span><kbd>N</kbd><span lang="pl">Wycisz</span><span lang="en">Mute</span></span>
+    <span><kbd>P</kbd><span lang="pl">Wydajność</span><span lang="en">Stats</span></span>
+    <span><kbd>`</kbd><span lang="pl">Ukryj pasek</span><span lang="en">Hide this bar</span></span>
+    <span><kbd>L</kbd><span lang="pl">English</span><span lang="en">Polski</span></span>
+  </div>
+  <div id="boardHint" role="status">
+    <span lang="pl">Wejdź przez otwarte drzwi, aby pojechać pociągiem</span>
+    <span lang="en">Walk through the open doors to ride the train</span>
+  </div>
+  <div id="busHint" role="status"><span lang="pl"></span><span lang="en"></span></div>
+  <div id="goal" role="status" aria-live="polite"><small><span lang="pl">Cel</span><span lang="en">Goal</span></small><span lang="pl"></span><span lang="en"></span></div>
+  <div id="storyHint" role="status" aria-live="polite"><span lang="pl"></span><span lang="en"></span></div>
+  <div id="busCaption" role="status" aria-live="polite"><span lang="pl"></span><span lang="en"></span></div>
+  <div id="wasted" role="status" aria-live="assertive">
+    <div class="band"><strong>WASTED</strong>
+      <span class="by car"><span lang="pl">Potrącił cię samochód</span><span lang="en">Hit by a car</span></span>
+      <span class="by bus"><span lang="pl">Potrącił cię autobus</span><span lang="en">Hit by a bus</span></span>
+      <span class="by boar"><span lang="pl">Zaatakował cię dzik</span><span lang="en">Attacked by a wild boar</span></span>
+      <span class="by knife"><span lang="pl">Dźgnięto cię nożem</span><span lang="en">Stabbed</span></span>
+      <span class="by plane"><span lang="pl">Katastrofa samolotu</span><span lang="en">Plane crash</span></span>
+    </div>
+    <div class="black"></div>
+  </div>
+  <div id="terminusHint" role="status">
+    <span lang="pl">Pociąg kończy bieg. Prosimy nie wsiadać.</span>
+    <span lang="en">This train terminates here. Please do not board.</span>
+  </div>
+  <div id="touchUI" aria-hidden="true">
+    <div id="stick" role="presentation"><div id="stickKnob"></div></div>
+    <div id="touchActions">
+      <div class="touch-row" id="busButtons">
+        <button id="btnBusFast" class="touch-btn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/></svg>
+        </button>
+        <button id="btnBusOff" class="touch-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>
+        </button>
+      </div>
+      <div class="touch-row">
+        <button id="btnCrouch" class="touch-btn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v11M7 12l5 5 5-5M6 20h12"/></svg>
+        </button>
+        <button id="btnMute" class="touch-btn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+        <button id="btnRestart" class="touch-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+        </button>
+        <button id="btnPerf" class="touch-btn" type="button" aria-pressed="false">FPS</button>
+        <button id="btnLanguage" class="touch-btn" type="button">PL</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
